@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="AP SSC Class 10 AI learning companion">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<title>SSC Study AI</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" onclick="showHome()">SSC Study AI</button>
+  <div class="top-actions">
+    <button class="small-btn" onclick="openStreak()">🔥 <span>Streak</span></button>
+    <button class="small-btn" onclick="openAchievements()">🏆 <span>Achievements</span></button>
+  </div>
+</header>
+<main id="app" class="shell">
+  <section id="home" class="view">
+    <div class="hero"><p class="eyebrow">AP SSC • CLASS 10 • 2026–27</p><h1>Learn one topic<br><span>at a time.</span></h1><p class="muted">Choose a subject. Understand it in simple Tanglish. Practise at your pace.</p></div>
+    <div class="stats-row"><div class="stat"><b id="homeAchCoins">0</b><small>Achievement coins</small></div><div class="stat"><b id="homeStreak">0 🔥</b><small>Current streak</small></div><div class="stat"><b id="homeStreakCoins">0</b><small>Streak coins</small></div></div>
+    <h2>Choose a subject</h2>
+    <div class="subject-grid">
+      <button class="subject-card bio" onclick="showSubject('Biology')"><span>🧬</span><b>Biology</b><small>Biological Science</small></button>
+      <button class="subject-card phy" onclick="showSubject('Physics')"><span>⚛️</span><b>Physics</b><small>Physical Science</small></button>
+      <button class="subject-card math" onclick="showSubject('Maths')"><span>📐</span><b>Maths</b><small>Mathematics</small></button>
+      <button class="subject-card social" onclick="showSubject('Social')"><span>🌍</span><b>Social</b><small>History • Geography • Civics • Economics</small></button>
+    </div>
+    <div class="notice"><b>Textbook edition:</b> 2026–27. Chapter list will be loaded from the official AP SCERT textbook source. <a href="https://cse.ap.gov.in/loadacademictextbookpublicview" target="_blank" rel="noopener">Open official textbook portal ↗</a></div>
+  </section>
+  <section id="subject" class="view hidden">
+    <button class="back" onclick="showHome()">← Home</button><p class="eyebrow">AP SSC • 2026–27</p><h1 id="subjectTitle">Subject</h1><p class="muted" id="subjectDesc"></p>
+    <div id="branchBar" class="branch-bar hidden"></div><div id="lessonList" class="lesson-list"></div>
+    <div class="notice">Use the official textbook portal to confirm the exact 2026–27 chapter names and order. This starter app does not invent chapter titles.</div>
+  </section>
+  <section id="chat" class="view chat-view hidden">
+    <div class="chat-head"><button class="back" onclick="backToLessons()">← Lessons</button><div><b id="chatLesson">Lesson</b><small id="chatSubject">Subject</small></div></div>
+    <div id="messages" class="messages"></div>
+    <div id="topicPanel" class="topic-panel hidden"></div>
+    <form id="chatForm" class="composer"><textarea id="chatInput" rows="1" placeholder="Ask your doubt..." autocomplete="off"></textarea><button type="submit" aria-label="Send">➤</button></form>
+    <p class="tiny muted">AI explanations are learning support. Check key facts with your prescribed textbook.</p>
+  </section>
+  <section id="achievements" class="view hidden">
+    <button class="back" onclick="showHome()">← Home</button><h1>🏆 Achievements</h1><p class="muted">Quiz coins only. Streak coins never count here.</p>
+    <div class="big-balance"><b id="achBalance">0</b><small>Achievement coins</small></div><div id="achievementLevels" class="level-list"></div>
+    <div class="notice">Correct quiz answer = 10 coins. Coins are awarded on every quiz attempt. Maximum 50 coins per 5-question quiz.</div>
+  </section>
+  <section id="streak" class="view hidden">
+    <button class="back" onclick="showHome()">← Home</button><h1>🔥 Daily Streak</h1><div class="big-balance"><b id="streakDays">0</b><small>consecutive days</small></div>
+    <div class="stats-row"><div class="stat"><b id="streakCoinBalance">0</b><small>Streak coins</small></div><div class="stat"><b id="streakBest">0</b><small>Best streak</small></div></div>
+    <div class="challenge-card"><p class="eyebrow">TODAY'S LANGUAGE CHALLENGE</p><span id="dailyLanguage" class="pill">English</span><h2 id="dailyQuestion">Loading today's question…</h2><div id="dailyOptions" class="options"></div><button id="submitDaily" class="primary" disabled onclick="submitDailyChallenge()">Submit answer</button><p id="dailyFeedback" class="muted"></p></div>
+    <div class="notice"><b>Streak rule:</b> Attempt and submit the daily question; correct or wrong both count. One successful submission per local calendar day. Miss a day and the current streak resets.</div>
+    <div class="reward-card"><b>March 16, 2027 milestone</b><h2>+250 Streak Coins</h2><p class="muted">Separate from Achievement coins. Uninterrupted daily activity through March 16 earns the special title <b>Consistency Champion</b>.</p><p id="milestoneStatus"></p></div>
+    <h3>Recent activity</h3><div id="streakHistory" class="history"></div>
+  </section>
+  <section id="quiz" class="view hidden">
+    <div class="chat-head"><button class="back" onclick="backToChat()">← Lesson</button><b>Lesson quiz</b></div>
+    <div id="quizBody"></div>
+  </section>
+  <section id="settings" class="view hidden">
+    <button class="back" onclick="showHome()">← Home</button><h1>Settings & backup</h1><p class="muted">Progress is stored on this device in this browser. Clearing browser data can erase it.</p>
+    <button class="secondary" onclick="exportProgress()">Export progress backup</button><label class="secondary file-label">Import progress backup<input type="file" accept="application/json" onchange="importProgress(event)"></label>
+    <p class="tiny muted">This is a starter build. Add your own icon.png before publishing.</p>
+  </section>
+</main>
+<nav class="bottom-nav"><button onclick="showHome()">⌂<small>Home</small></button><button onclick="openStreak()">🔥<small>Streak</small></button><button onclick="openAchievements()">🏆<small>Awards</small></button><button onclick="openSettings()">⚙<small>Settings</small></button></nav>
+<script src="data.js"></script><script src="storage.js"></script><script src="app.js"></script>
+</body></html>
